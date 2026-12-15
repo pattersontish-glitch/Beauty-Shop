@@ -76,7 +76,6 @@ JOIN authors a ON a.author_id = b.author_id;
 CREATE TRIGGER check_book_year
 BEFORE INSERT ON books
 FOR EACH ROW
-WHEN NEW.year_published > CAST(strftime('%Y', 'now') AS INTEGER)
 BEGIN
     SELECT RAISE(ABORT, 'Year published cannot be in the future');
 END;
