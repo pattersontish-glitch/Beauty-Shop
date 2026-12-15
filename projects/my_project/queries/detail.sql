@@ -6,4 +6,13 @@
 
    The library version: projects/library_example/queries/detail.sql
    Write your SQL below this comment. */
-
+-- Show all details for a specific appointment, including customer, stylist, and service information
+SELECT
+    c.customer_firstname,
+    c.customer_lastname,
+    a.appointment_date,
+    a.appointment_time
+FROM Customer c
+JOIN Appointment a
+ON c.customer_id = a.customer_id
+WHERE c.customer_lastname LIKE '%Smith%';

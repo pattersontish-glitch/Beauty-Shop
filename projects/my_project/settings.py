@@ -3,29 +3,29 @@
 # quotes. projects/library_example/settings.py shows every one filled in.
 
 SITE_NAME = "My Capstone Project"            # the name at the top of every page
-TAGLINE = "One sentence about what this site keeps track of."
-ICON = "database"                            # any icon name from icons.getbootstrap.com
+TAGLINE = "Beauty Shop Appointment Management System"  # one sentence about your project
+ICON = "asterisk"                            # any icon name from icons.getbootstrap.com
 
-YOUR_NAME = "Your Name"
+YOUR_NAME = "Tisha Patterson"
 COURSE = "CIS 4720"                          # or CIS 2020
 GITHUB_URL = ""                              # your repository address, once you have one
 
 # What one row on the Browse page is called, for example "recipe" and "recipes"
-ITEM = "item"
-ITEMS = "items"
+ITEM = "appointment"
+ITEMS = "appointments"
 
-BROWSE_TITLE = "All items"
-BROWSE_INTRO = "Every item, in order. Click one to see its details."
+BROWSE_TITLE = "All Appointments"
+BROWSE_INTRO = "View all beauty shop appointments. Click an appointment to see customer, stylist, and service details."
 
-DETAIL_RELATED_TITLE = "Related rows"
-DETAIL_RELATED_EMPTY = "Nothing related to this one yet."
+DETAIL_RELATED_TITLE = "Appointment Details"
+DETAIL_RELATED_EMPTY = "No appointment details are available."
 
-SEARCH_HINT = "Search by name"
+SEARCH_HINT = "Search by customer, stylist, or service"
 
 REPORT_TITLE = "Summary"
-REPORT_INTRO = "One sentence about what this report counts or averages."
+REPORT_INTRO = "See how many appointments were booked for each service."
 
-ADD_TITLE = "Add an item"
+ADD_TITLE = "Add an Appointment"
 
 # One entry for each box on the Add page, in the order they should appear.
 # The name must match a placeholder in queries/add.sql (name "title" fills

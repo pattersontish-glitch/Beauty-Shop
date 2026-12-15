@@ -8,3 +8,10 @@
    The library version: projects/library_example/queries/stats.sql
    Write your SQL below this comment. */
 
+
+--Show the total number of customers, stylists, services, and appointments in the database
+SELECT
+    (SELECT COUNT(*) FROM Customer) AS Customers,
+    (SELECT COUNT(*) FROM Stylist) AS Stylists,
+    (SELECT COUNT(*) FROM Services) AS Services,
+    (SELECT COUNT(*) FROM Appointment) AS Appointments;

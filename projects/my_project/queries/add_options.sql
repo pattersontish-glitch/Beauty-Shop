@@ -8,4 +8,21 @@
 
    The library version: projects/library_example/queries/add_author_options.sql
    Write your SQL below this comment. */
+-- Customer options
+SELECT
+    customer_id AS value,
+    CONCAT(customer_firstname, ' ', customer_lastname) AS label
+FROM Customer
+ORDER BY customer_lastname;
 
+SELECT
+    stylist_id AS value,
+    stylist_name AS label
+FROM Stylist
+ORDER BY stylist_name;
+
+SELECT
+    service_id AS value,
+    service_name AS label
+FROM Services
+ORDER BY service_name;

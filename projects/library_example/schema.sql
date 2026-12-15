@@ -69,13 +69,15 @@ SELECT b.book_id,
 FROM books b
 JOIN authors a ON a.author_id = b.author_id;
 
--- A trigger runs by itself when something happens to a table. This one
--- checks every new book and refuses a year in the future. Try it on the
--- Add page with the year 2999. RAISE(ABORT, ...) cancels the INSERT and
--- shows the message.
-CREATE TRIGGER check_book_year
-BEFORE INSERT ON books
+--- A trigger runs automatically when a row is inserted, updated, or deleted.
+-- this one will not accept a date in the past for an appointment. It aborts the insert and shows an error.
+
+CREATE TRIGGER check_appointment_date
+BEFORE INSERT ON Appointment
 FOR EACH ROW
 BEGIN
-    SELECT RAISE(ABORT, 'Year published cannot be in the future');
+    IF NEW.appointment_date < CURDATE() THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Appointment date cannot be in the past';
+    END IF;
 END;

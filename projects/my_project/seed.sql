@@ -19,3 +19,53 @@
    Write your INSERT statements below this line.
    ========================================================================== */
 
+-- Insert sample data into the Customer table
+INSERT INTO Customer (customer_id, customer_firstname, customer_lastname, customer_phone) VALUES
+(1,'Sarah','Johnson','2095551001'),
+(2,'Emily','Davis','2095551002'),
+(3,'Maria','Lopez','2095551003'),
+(4,'Ashley','Brown','2095551004'),
+(5,'Jessica','Smith','2095551005'),
+(6,'Linda','Wilson','2095551006'),
+(7,'Karen','Lee','2095551007'),
+(8,'Nicole','Hall','2095551008'),
+(9,'Angela','Moore','2095551009'),
+(10,'Michelle','Garcia','2095551010');
+-- Insert sample data into the Stylist table
+INSERT INTO Stylist (stylist_id, stylist_name, stylist_phone, stylist_years) VALUES
+(1,'Jessica White','2095552001',5),
+(2,'Amy Green','2095552002',3),
+(3,'Maria Rivera','2095552003',8),
+(4,'Linda Cruz','2095552004',6),
+(5,'Sofia Flores','2095552005',4),
+(6,'Emma Scott','2095552006',7),
+(7,'Jenny Hall','2095552007',2),
+(8,'Olivia King','2095552008',10),
+(9,'Grace Young','2095552009',9),
+(10,'Rachel Clark','2095552010',5);
+--- Insert sample data into the Services table
+INSERT INTO Services (service_id, service_name, service_price, service_duration) VALUES
+(1,'Haircut',25.00,30),
+(2,'Hair Color',65.00,90),
+(3,'Highlights',85.00,120),
+(4,'Facial',50.00,60),
+(5,'Pedicure',35.00,45),
+(6,'Manicure',25.00,30),
+(7,'Waxing',20.00,20),
+(8,'Blow Dry',30.00,30),
+(9,'Hair Treatment',45.00,60),
+(10,'Makeup',55.00,60);
+-- 
+INSERT INTO Appointment
+(appointment_id, appointment_date, customer_id, stylist_id, service_id)
+VALUES
+(1,'2027-01-05',1,1,1),
+(2,'2027-01-05',2,2,2),
+(3,'2027-01-06',3,3,3),
+(4,'2027-01-06',4,4,4),
+(5,'2027-01-07',5,5,5),
+(6,'2027-01-07',6,6,6),
+(7,'2027-01-08',7,7,7),
+(8,'2027-01-08',8,8,8),
+(9,'2027-01-09',9,9,9),
+(10,'2027-01-09',10,10,10);

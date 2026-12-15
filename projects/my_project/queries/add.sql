@@ -6,4 +6,20 @@
 
    The library version: projects/library_example/queries/add.sql
    Write your SQL below this comment. */
+-- Insert a new appointment
 
+
+INSERT INTO Appointment
+(
+    appointment_date,
+    customer_id,
+    stylist_id,
+    service_id
+)
+VALUES
+(
+    :appointment_date,
+    :customer_id,
+    :stylist_id,
+    :service_id
+);
