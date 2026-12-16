@@ -1,18 +1,23 @@
-/* detail.sql   DETAIL PAGE: one item, everything about it      (Part 4, Step 7 of the guide)
-   Returns ONE row (or none, if the id does not exist). The first column
-   after id becomes the page heading; every other column is listed below
-   it with its alias as the label.
-   Placeholders:  :id   the id of the row that was clicked
+/* detail.sql
+   DETAIL PAGE: Show information for one appointment.
+   Uses the appointment ID to display the correct details.
+*/
 
-   The library version: projects/library_example/queries/detail.sql
-   Write your SQL below this comment. */
--- Show all details for a specific appointment, including customer, stylist, and service information
+-- Show customer, stylist, service, date, and time
+-- for the selected appointment
 SELECT
+    a.appointment_id AS id,
     c.customer_firstname,
     c.customer_lastname,
     a.appointment_date,
-    a.appointment_time
-FROM Customer c
-JOIN Appointment a
-ON c.customer_id = a.customer_id
-WHERE c.customer_lastname LIKE '%Smith%';
+    a.appointment_time,
+    s.stylist_name,
+    sv.service_name
+FROM Appointment a
+JOIN Customer c
+    ON a.customer_id = c.customer_id
+JOIN Stylist s
+    ON a.stylist_id = s.stylist_id
+JOIN Services sv
+    ON a.service_id = sv.service_id
+WHERE a.appointment_id = :id;
