@@ -55,6 +55,7 @@ INSERT INTO Services (service_id, service_name, service_price, service_duration)
 (8,'Blow Dry',30.00,30),
 (9,'Hair Treatment',45.00,60),
 (10,'Makeup',55.00,60);
+
 -- Insert sample appointments
 INSERT INTO Appointment
 (appointment_id, appointment_date, appointment_time, customer_id, stylist_id, service_id)
