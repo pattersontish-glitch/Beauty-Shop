@@ -23,7 +23,7 @@
    ========================================================================== */
 -- create the Customer table using customer_id as the primary key, customer_firstname and customer_lastname as text, and customer_phone as text.
 -- customer_lastname is required, customer_firstname is required, customer_phone is optional.
-*/
+
    
 
 
