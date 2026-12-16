@@ -35,6 +35,7 @@ CREATE TABLE Customer (
 
 -- create the Stylist table using stylist_id as the primary key, stylist_name as text, stylist_phone as text, and stylist_years as integer.
 -- stylist_name is required, stylist_phone is optional, stylist_years is optional.
+
 CREATE TABLE Stylist (
     stylist_id INTEGER PRIMARY KEY,
     stylist_name TEXT NOT NULL,
@@ -44,6 +45,7 @@ CREATE TABLE Stylist (
 
 --Create the Services table using service_id as the primary key, service_name as text, service_price as real, and service_duration as integer.
 --service_name is required, service_price is optional, service_duration is optional.
+
 CREATE TABLE Services (
     service_id INTEGER PRIMARY KEY,
     service_name TEXT NOT NULL,
@@ -56,6 +58,7 @@ CREATE TABLE Services (
 -- appointment_date as text, appointment_time as text, customer_id as a foreign key 
 -- referencing Customer(customer_id), stylist_id as a foreign key referencing Stylist(stylist_id), and service_id as a foreign key referencing Services(service_id).
 -- appointment_date is required, appointment_time is required, customer_id is required, stylist_id is required, service_id is required.
+
 CREATE TABLE Appointment (
     appointment_id INTEGER PRIMARY KEY,
     appointment_date TEXT,
@@ -87,14 +90,14 @@ JOIN Services sv ON a.service_id = sv.service_id;
 -- If the service price is negative, abort the insert and raise an error message.
 
 
+-- If the service price is negative, stop the insert
+-- and show an error message.
+
 CREATE TRIGGER Check_Service_Price
 BEFORE INSERT ON Services
 FOR EACH ROW
+WHEN NEW.service_price < 0
 BEGIN
-    IF NEW.service_price < 0 THEN
-        SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'Price cannot be negative';
-    END IF;
-END$$;
-
+    SELECT RAISE(ABORT, 'Price cannot be negative');
+END;
 

@@ -10,13 +10,16 @@
    The library version: projects/library_example/queries/search.sql
    Write your SQL below this comment. */
 -- Show all appointments where the customer last name contains the search term
+
+-- Search appointments by customer, stylist, or service.
+
 SELECT
-    a.appointment_id,
-    a.appointment_date,
+    a.appointment_id AS id,
     c.customer_firstname,
     c.customer_lastname,
     s.stylist_name,
-    sv.service_name
+    sv.service_name,
+    a.appointment_date
 FROM Appointment a
 JOIN Customer c
     ON a.customer_id = c.customer_id
@@ -24,8 +27,8 @@ JOIN Stylist s
     ON a.stylist_id = s.stylist_id
 JOIN Services sv
     ON a.service_id = sv.service_id
-WHERE c.customer_firstname LIKE :search
-   OR c.customer_lastname LIKE :search
-   OR s.stylist_name LIKE :search
-   OR sv.service_name LIKE :search
+WHERE c.customer_firstname LIKE '%' || :term || '%'
+   OR c.customer_lastname LIKE '%' || :term || '%'
+   OR s.stylist_name LIKE '%' || :term || '%'
+   OR sv.service_name LIKE '%' || :term || '%'
 ORDER BY a.appointment_date;
