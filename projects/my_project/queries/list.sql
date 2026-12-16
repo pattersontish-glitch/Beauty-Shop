@@ -27,4 +27,4 @@ JOIN Stylist s
     ON a.stylist_id = s.stylist_id
 JOIN Services sv
     ON a.service_id = sv.service_id
-ORDER BY a.appointment_date; 
+ORDER BY a.appointment_date;  
