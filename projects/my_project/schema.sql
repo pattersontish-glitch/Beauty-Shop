@@ -98,6 +98,15 @@ BEFORE INSERT ON Services
 FOR EACH ROW
 WHEN NEW.service_price < 0
 BEGIN
+<<<<<<< HEAD
     SELECT RAISE(ABORT, 'Price cannot be negative');
 END;
+=======
+    IF NEW.service_price < 0 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Price cannot be negative';
+    END IF;
+END;
+
+>>>>>>> 24099f2d6bf260c51096f7bd63c607300d7d8f8b
 
