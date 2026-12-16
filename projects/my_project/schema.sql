@@ -90,8 +90,11 @@ JOIN Services sv ON a.service_id = sv.service_id;
 CREATE TRIGGER Check_Service_Price
 BEFORE INSERT ON Services
 FOR EACH ROW
-WHEN NEW.service_price < 0
 BEGIN
-    SELECT RAISE(ABORT, 'Price cannot be negative');
+    IF NEW.service_price < 0 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Price cannot be negative';
+    END IF;
 END;
+
 
