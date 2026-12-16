@@ -9,17 +9,18 @@
 -- Insert a new appointment
 
 
-INSERT INTO Appointment
-(
-    appointment_date,
+-- Add a new beauty shop appointment
+INSERT INTO Appointment (
     customer_id,
     stylist_id,
-    service_id
+    service_id,
+    appointment_date,
+    appointment_time
 )
-VALUES
-(
-    :appointment_date,
+VALUES (
     :customer_id,
     :stylist_id,
-    :service_id
+    :service_id,
+    :appointment_date,
+    :appointment_time
 );
