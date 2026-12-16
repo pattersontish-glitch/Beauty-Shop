@@ -1,4 +1,4 @@
-* ==========================================================================
+/*==========================================================================
    schema.sql   YOUR TABLES                        (Part 4, Step 3 of the guide)
    The app runs this file first, every time it starts.
 
@@ -23,6 +23,8 @@
    ========================================================================== */
 -- create the Customer table using customer_id as the primary key, customer_firstname and customer_lastname as text, and customer_phone as text.
 -- customer_lastname is required, customer_firstname is required, customer_phone is optional.
+*/
+   
 
 
 -- Customer Table
