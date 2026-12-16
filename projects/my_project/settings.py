@@ -2,8 +2,8 @@
 # the guide (docs/04-write-your-sql.md). Change only the text inside the
 # quotes. projects/library_example/settings.py shows every one filled in.
 
-SITE_NAME = "My Capstone Project"            # the name at the top of every page
-TAGLINE = "Beauty Shop Appointment Management System"  # one sentence about your project
+SITE_NAME = "Beauty Shop Appointment System"            # the name at the top of every page
+TAGLINE = "Manage customer appointments, stylists, and beauty services"  # one sentence about your project
 ICON = "asterisk"                            # any icon name from icons.getbootstrap.com
 
 YOUR_NAME = "Tisha Patterson"
