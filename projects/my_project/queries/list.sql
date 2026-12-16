@@ -7,12 +7,14 @@
    The library version: projects/library_example/queries/list.sql
    Write your SQL below this comment. */
 -- Show all appointments with customer, stylist, and service information
+/* list.sql
+   BROWSE PAGE: Display all appointments.
+   Includes customer, stylist, and service information.
+*/
+
+-- Show all appointments
 SELECT
-<<<<<<< HEAD
     a.appointment_id AS id,
-=======
-  a.appointment_id AS id,
->>>>>>> 24099f2d6bf260c51096f7bd63c607300d7d8f8b
     a.appointment_date,
     c.customer_firstname,
     c.customer_lastname,
@@ -25,4 +27,4 @@ JOIN Stylist s
     ON a.stylist_id = s.stylist_id
 JOIN Services sv
     ON a.service_id = sv.service_id
-ORDER BY a.appointment_date;
+ORDER BY a.appointment_date; 
