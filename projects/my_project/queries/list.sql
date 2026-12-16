@@ -8,7 +8,7 @@
    Write your SQL below this comment. */
 -- Show all appointments with customer, stylist, and service information
 SELECT
-    a.appointment_id,
+  a.appointment_id AS id,
     a.appointment_date,
     c.customer_firstname,
     c.customer_lastname,
