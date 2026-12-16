@@ -95,6 +95,6 @@ BEGIN
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'Price cannot be negative';
     END IF;
-END$$;
+END;
 
 
