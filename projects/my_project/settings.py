@@ -8,7 +8,7 @@ ICON = "asterisk"                            # any icon name from icons.getboots
 
 YOUR_NAME = "Tisha Patterson"
 COURSE = "CIS 4720"                          # or CIS 2020
-GITHUB_URL = ""                              # your repository address, once you have one
+GITHUB_URL = "https://github.com/pattersontish-glitch/Beauty-Shop"                              # your repository address, once you have one
 
 # What one row on the Browse page is called, for example "recipe" and "recipes"
 ITEM = "appointment"
