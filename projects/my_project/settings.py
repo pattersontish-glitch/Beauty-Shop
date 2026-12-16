@@ -43,7 +43,8 @@ ADD_TITLE = "Add an Appointment"
 #        "options": "queries/add_options.sql", "required": True},
 #       {"name": "pages", "label": "Pages", "type": "number"},
 #   ]
-ADD_FORM = [{
+ADD_FORM = [ADD_FORM = [
+    {
         "name": "customer_id",
         "label": "Customer ID",
         "type": "number",
@@ -66,4 +67,11 @@ ADD_FORM = [{
         "label": "Appointment Date",
         "type": "date",
         "required": True
-    }]
+    },
+    {
+        "name": "appointment_time",
+        "label": "Appointment Time",
+        "type": "text",
+        "required": True
+    }
+]
