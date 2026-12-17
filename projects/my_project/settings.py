@@ -68,7 +68,7 @@ ADD_FORM = [
         "type": "date",
         "required": True
     },
-    {
+ {
     "name": "appointment_time",
     "label": "Appointment Time (Pacific Time)",
     "type": "select",
