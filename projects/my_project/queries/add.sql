@@ -9,7 +9,7 @@
 -- Insert a new appointment
 
 
--- Add a new beauty shop appointment
+-- Add a new appointment using Pacific Time
 INSERT INTO Appointment (
     customer_id,
     stylist_id,
@@ -22,5 +22,8 @@ VALUES (
     :stylist_id,
     :service_id,
     :appointment_date,
-    :appointment_time
+    printf('%02d:%02d',
+        CAST(:appointment_time AS INTEGER) / 100,
+        CAST(:appointment_time AS INTEGER) % 100
+    )
 );
